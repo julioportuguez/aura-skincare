@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA Skincare · Premium Natural Skincare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #faf8f5; color: #2c2416; overflow-x: hidden; }
+    .serif { font-family: 'Libre Baskerville', serif; }
+    .clickable { cursor: pointer; }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 56px; background: #faf8f5; border-bottom: 1px solid rgba(44,36,22,0.08); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+    .nav-logo { font-family: 'Libre Baskerville', serif; font-size: 18px; letter-spacing: 2px; color: #2c2416; font-weight: 400; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { font-size: 11px; letter-spacing: 1.5px; color: rgba(44,36,22,0.5); text-decoration: none; cursor: pointer; transition: color 0.3s; }
+    .nav-links a:hover { color: #2c2416; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-cart { font-size: 11px; letter-spacing: 1.5px; color: #2c2416; cursor: pointer; }
+    .nav-btn { padding: 10px 24px; background: #2c2416; color: #faf8f5; font-size: 10px; letter-spacing: 2px; border: none; cursor: pointer; font-family: 'Inter', sans-serif; transition: background 0.3s; }
+    .nav-btn:hover { background: #3d3420; }
+
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 90vh; }
+    .hero-left { background: #e8e0d4; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .product-visual { width: 280px; height: 380px; display: flex; align-items: center; justify-content: center; transition: transform 0.3s; }
+    .product-visual:hover { transform: scale(1.04); }
+    .bottle { width: 120px; height: 240px; background: linear-gradient(160deg,#d4c9b8,#b8aa96); border-radius: 60px 60px 20px 20px; position: relative; box-shadow: inset -8px 0 20px rgba(0,0,0,0.08), inset 4px 0 12px rgba(255,255,255,0.3); }
+    .bottle::before { content: 'AURA'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: 'Libre Baskerville', serif; font-size: 11px; letter-spacing: 3px; color: rgba(44,36,22,0.4); writing-mode: vertical-rl; }
+    .bottle-cap { width: 80px; height: 32px; background: linear-gradient(160deg,#8a7d6a,#6b6055); border-radius: 8px 8px 0 0; position: absolute; top: -28px; left: 50%; transform: translateX(-50%); }
+    .blob1 { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: rgba(212,185,148,0.25); top: -40px; right: -40px; }
+    .blob2 { position: absolute; width: 150px; height: 150px; border-radius: 50%; background: rgba(180,160,130,0.2); bottom: -20px; left: -20px; }
+    .hero-right { padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-tag { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: rgba(44,36,22,0.4); margin-bottom: 24px; }
+    .hero-title { font-family: 'Libre Baskerville', serif; font-size: 52px; font-weight: 400; line-height: 1.15; color: #2c2416; margin-bottom: 20px; }
+    .hero-title em { font-style: italic; color: #8b6f4e; }
+    .hero-sub { font-size: 13px; color: rgba(44,36,22,0.55); line-height: 1.9; max-width: 360px; margin-bottom: 36px; }
+    .hero-price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 32px; }
+    .price-main { font-family: 'Libre Baskerville', serif; font-size: 32px; color: #2c2416; }
+    .price-sub { font-size: 12px; color: rgba(44,36,22,0.4); letter-spacing: 1px; }
+    .btn-add { padding: 16px 48px; background: #2c2416; color: #faf8f5; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 500; transition: background 0.3s; margin-right: 12px; }
+    .btn-add:hover { background: #3d3420; }
+    .btn-wishlist { padding: 16px 20px; background: transparent; border: 1px solid rgba(44,36,22,0.2); color: rgba(44,36,22,0.5); font-size: 14px; cursor: pointer; transition: all 0.3s; }
+    .btn-wishlist:hover { border-color: #2c2416; color: #2c2416; }
+    .hero-badges { display: flex; gap: 16px; margin-top: 32px; flex-wrap: wrap; }
+    .badge { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(44,36,22,0.4); display: flex; align-items: center; gap: 6px; }
+    .badge::before { content: '✓'; color: #8b6f4e; }
+
+    .strip { background: #2c2416; padding: 14px 56px; display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+    .strip-item { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(250,248,245,0.45); display: flex; align-items: center; gap: 8px; }
+    .strip-item span { color: #c4a882; }
+
+    .products { padding: 80px 56px; }
+    .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+    .products-title { font-family: 'Libre Baskerville', serif; font-size: 36px; font-weight: 400; color: #2c2416; }
+    .products-link { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(44,36,22,0.4); cursor: pointer; text-decoration: none; border-bottom: 1px solid rgba(44,36,22,0.2); }
+    .products-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+    .product-card { cursor: pointer; }
+    .product-img { aspect-ratio: 3/4; margin-bottom: 20px; position: relative; overflow: hidden; transition: transform 0.4s; }
+    .product-card:hover .product-img { transform: scale(1.02); }
+    .product-img-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .product-badge-new { position: absolute; top: 16px; left: 16px; background: #2c2416; color: #faf8f5; font-size: 9px; letter-spacing: 2px; padding: 6px 12px; text-transform: uppercase; }
+    .product-name { font-family: 'Libre Baskerville', serif; font-size: 16px; font-weight: 400; color: #2c2416; margin-bottom: 6px; }
+    .product-sub { font-size: 11px; color: rgba(44,36,22,0.45); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .product-price { font-size: 14px; color: #2c2416; font-weight: 500; }
+
+    .ritual { background: #e8e0d4; padding: 80px 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .ritual-label { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: rgba(44,36,22,0.45); margin-bottom: 20px; }
+    .ritual-title { font-family: 'Libre Baskerville', serif; font-size: 40px; font-weight: 400; line-height: 1.25; color: #2c2416; margin-bottom: 20px; }
+    .ritual-title em { font-style: italic; }
+    .ritual-body { font-size: 13px; color: rgba(44,36,22,0.6); line-height: 2; margin-bottom: 32px; }
+    .ritual-steps { display: flex; flex-direction: column; gap: 20px; }
+    .ritual-step { display: flex; gap: 20px; align-items: flex-start; }
+    .step-num { font-family: 'Libre Baskerville', serif; font-size: 28px; color: rgba(44,36,22,0.15); font-weight: 400; line-height: 1; min-width: 36px; }
+    .step-text h4 { font-size: 13px; font-weight: 500; color: #2c2416; margin-bottom: 4px; letter-spacing: 0.5px; }
+    .step-text p { font-size: 12px; color: rgba(44,36,22,0.5); line-height: 1.7; }
+
+    .ingredients { padding: 80px 56px; text-align: center; border-top: 1px solid rgba(44,36,22,0.08); }
+    .ingredients-title { font-family: 'Libre Baskerville', serif; font-size: 36px; font-weight: 400; color: #2c2416; margin-bottom: 48px; }
+    .ing-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(44,36,22,0.08); border: 1px solid rgba(44,36,22,0.08); margin-bottom: 40px; }
+    .ing-item { background: #faf8f5; padding: 32px 24px; }
+    .ing-icon { font-size: 28px; margin-bottom: 12px; }
+    .ing-name { font-family: 'Libre Baskerville', serif; font-size: 15px; color: #2c2416; margin-bottom: 6px; }
+    .ing-desc { font-size: 11px; color: rgba(44,36,22,0.45); line-height: 1.7; }
+
+    .reviews { padding: 80px 56px; background: #f2ede6; }
+    .reviews-title { font-family: 'Libre Baskerville', serif; font-size: 32px; font-weight: 400; color: #2c2416; margin-bottom: 48px; text-align: center; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .review-card { background: #faf8f5; padding: 32px; border: 1px solid rgba(44,36,22,0.06); }
+    .stars { color: #c4a882; font-size: 13px; margin-bottom: 16px; letter-spacing: 2px; }
+    .review-text { font-size: 13px; color: rgba(44,36,22,0.65); line-height: 1.8; margin-bottom: 20px; font-style: italic; }
+    .review-author { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(44,36,22,0.35); }
+
+    footer { padding: 40px 56px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(44,36,22,0.1); }
+    .footer-logo { font-family: 'Libre Baskerville', serif; font-size: 16px; color: rgba(44,36,22,0.3); }
+    .footer-copy { font-size: 11px; color: rgba(44,36,22,0.25); letter-spacing: 0.5px; }
+
+    /* MODAL */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(44,36,22,0.5); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal { background: #faf8f5; padding: 48px; max-width: 400px; width: 90%; text-align: center; position: relative; }
+    .modal-close { position: absolute; top: 16px; right: 20px; font-size: 18px; cursor: pointer; color: rgba(44,36,22,0.4); background: none; border: none; font-family: 'Inter', sans-serif; line-height: 1; transition: color 0.3s; }
+    .modal-close:hover { color: #2c2416; }
+    .modal-icon { font-size: 32px; margin-bottom: 16px; }
+    .modal-title { font-family: 'Libre Baskerville', serif; font-size: 22px; color: #2c2416; margin-bottom: 10px; }
+    .modal-sub { font-size: 13px; color: rgba(44,36,22,0.5); line-height: 1.8; margin-bottom: 28px; }
+    .modal-btn { padding: 14px 36px; background: #2c2416; color: #faf8f5; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 500; transition: background 0.3s; }
+    .modal-btn:hover { background: #3d3420; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { min-height: 320px; }
+      .hero-right { padding: 56px 24px; }
+      .hero-title { font-size: 38px; }
+      .strip { gap: 24px; padding: 14px 24px; }
+      .products { padding: 56px 24px; }
+      .products-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .ritual { grid-template-columns: 1fr; gap: 40px; padding: 56px 24px; }
+      .ritual-title { font-size: 30px; }
+      .ingredients { padding: 56px 24px; }
+      .ing-grid { grid-template-columns: repeat(2,1fr); }
+      .reviews { padding: 56px 24px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">AURA</div>
+    <div class="nav-links">
+      <a onclick="showModal('shop')">Shop</a>
+      <a onclick="showModal('ritual')">Ritual</a>
+      <a onclick="showModal('ingredients')">Ingredients</a>
+      <a onclick="showModal('about')">About</a>
+    </div>
+    <div class="nav-right">
+      <span class="nav-cart clickable" onclick="showModal('bag')">Bag (0)</span>
+      <button class="nav-btn" onclick="showModal('shop')">Shop Now</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="blob1"></div>
+      <div class="blob2"></div>
+      <div class="product-visual clickable" onclick="showModal('product','Luminous Serum','Vitamin C · Hyaluronic Acid','$148')">
+        <div style="position:relative">
+          <div class="bottle-cap"></div>
+          <div class="bottle"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <p class="hero-tag">New Formula · Limited Edition</p>
+      <h1 class="hero-title serif">Your skin's<br><em>daily ritual</em><br>reimagined.</h1>
+      <p class="hero-sub">Formulated with 97% natural ingredients, our Luminous Serum delivers visible results in 14 days. Dermatologist tested, cruelty-free.</p>
+      <div class="hero-price">
+        <span class="price-main serif">$148</span>
+        <span class="price-sub">30ml · Free shipping</span>
+      </div>
+      <div>
+        <button class="btn-add" onclick="showModal('added','Luminous Serum')">Add to Bag</button>
+        <button class="btn-wishlist" onclick="showModal('wishlist')">♡</button>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">Cruelty Free</span>
+        <span class="badge">Vegan</span>
+        <span class="badge">Dermatologist Tested</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <span class="strip-item"><span>✦</span> Free shipping over $75</span>
+    <span class="strip-item"><span>✦</span> 30-day returns</span>
+    <span class="strip-item"><span>✦</span> Certified organic</span>
+    <span class="strip-item"><span>✦</span> 14-day visible results</span>
+  </div>
+
+  <section class="products">
+    <div class="products-header">
+      <h2 class="products-title serif">The Collection</h2>
+      <a class="products-link clickable" onclick="showModal('shop')">View all</a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card" onclick="showModal('product','Luminous Serum','Vitamin C · Hyaluronic Acid','$148')">
+        <div class="product-img" style="background:#e8e0d4">
+          <div class="product-img-inner">
+            <div style="width:70px;height:160px;background:linear-gradient(160deg,#d4c9b8,#b8aa96);border-radius:40px 40px 14px 14px"></div>
+          </div>
+          <div class="product-badge-new">New</div>
+        </div>
+        <p class="product-name serif">Luminous Serum</p>
+        <p class="product-sub">Vitamin C · Hyaluronic Acid</p>
+        <p class="product-price">$148</p>
+      </div>
+      <div class="product-card" onclick="showModal('product','Velvet Moisturizer','Shea Butter · Ceramides','$96')">
+        <div class="product-img" style="background:#ddd5c8">
+          <div class="product-img-inner">
+            <div style="width:90px;height:120px;background:linear-gradient(160deg,#c8bfb0,#a89e90);border-radius:12px"></div>
+          </div>
+        </div>
+        <p class="product-name serif">Velvet Moisturizer</p>
+        <p class="product-sub">Shea Butter · Ceramides</p>
+        <p class="product-price">$96</p>
+      </div>
+      <div class="product-card" onclick="showModal('product','Radiance Eye Cream','Retinol · Peptides','$112')">
+        <div class="product-img" style="background:#ede6dc">
+          <div class="product-img-inner">
+            <div style="width:100px;height:100px;border-radius:50%;background:linear-gradient(160deg,#c8bfb0,#a89e90);display:flex;align-items:center;justify-content:center">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(160deg,#d8cfc0,#b8aa96)"></div>
+            </div>
+          </div>
+        </div>
+        <p class="product-name serif">Radiance Eye Cream</p>
+        <p class="product-sub">Retinol · Peptides</p>
+        <p class="product-price">$112</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ritual">
+    <div>
+      <p class="ritual-label">The Method</p>
+      <h2 class="ritual-title serif">A ritual, not<br>just a <em>routine.</em></h2>
+      <p class="ritual-body">Every AURA product is designed to work in harmony with your skin's natural rhythm — morning and evening, season by season.</p>
+      <button style="padding:14px 36px;background:#2c2416;color:#faf8f5;font-size:10px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.3s" onmouseover="this.style.background='#3d3420'" onmouseout="this.style.background='#2c2416'" onclick="showModal('ritual')">Shop the Ritual</button>
+    </div>
+    <div class="ritual-steps">
+      <div class="ritual-step">
+        <span class="step-num serif">01</span>
+        <div class="step-text"><h4>Cleanse</h4><p>Begin with our gentle foam cleanser to remove impurities without stripping the skin's barrier.</p></div>
+      </div>
+      <div class="ritual-step">
+        <span class="step-num serif">02</span>
+        <div class="step-text"><h4>Treat</h4><p>Apply 3–4 drops of Luminous Serum to damp skin, pressing gently into the face and neck.</p></div>
+      </div>
+      <div class="ritual-step">
+        <span class="step-num serif">03</span>
+        <div class="step-text"><h4>Protect</h4><p>Seal with Velvet Moisturizer and SPF 30+ in the morning. Let your skin breathe at night.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ingredients">
+    <h2 class="ingredients-title serif">What's inside matters.</h2>
+    <div class="ing-grid">
+      <div class="ing-item"><div class="ing-icon">🌿</div><p class="ing-name serif">Bakuchiol</p><p class="ing-desc">Natural retinol alternative. Reduces fine lines without irritation.</p></div>
+      <div class="ing-item"><div class="ing-icon">💧</div><p class="ing-name serif">Hyaluronic Acid</p><p class="ing-desc">Holds 1000x its weight in moisture. Plumps and hydrates deeply.</p></div>
+      <div class="ing-item"><div class="ing-icon">☀️</div><p class="ing-name serif">Vitamin C</p><p class="ing-desc">Brightens dark spots and defends against environmental damage.</p></div>
+      <div class="ing-item"><div class="ing-icon">🌸</div><p class="ing-name serif">Ceramides</p><p class="ing-desc">Restores the skin barrier and locks in long-lasting hydration.</p></div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <h2 class="reviews-title serif">Real results, real people.</h2>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"My skin has never looked this good. I noticed a difference in literally the first week. Worth every penny."</p><p class="review-author">— Sofia M., Verified Buyer</p></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"I've tried every luxury serum on the market. AURA is the first one that actually delivered on its promises."</p><p class="review-author">— Camille R., Verified Buyer</p></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"The texture is incredible — absorbs instantly with zero residue. My whole morning routine changed around this."</p><p class="review-author">— Priya K., Verified Buyer</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo serif">AURA</div>
+    <div class="footer-copy">© 2024 Aura Skincare · All rights reserved</div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="document.getElementById('modal').classList.remove('active')">✕</button>
+      <div class="modal-icon" id="modal-icon">🌿</div>
+      <h2 class="modal-title serif" id="modal-title">Coming Soon</h2>
+      <p class="modal-sub" id="modal-sub">This page is under construction.</p>
+      <button class="modal-btn" onclick="document.getElementById('modal').classList.remove('active')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const modals = {
+      shop:        { icon: '🛍️', title: 'Full Shop',        sub: 'The complete collection is coming soon. Stay tuned for new arrivals and exclusive bundles.' },
+      ritual:      { icon: '✨', title: 'The Ritual',        sub: 'A full guide to building your personalized AURA skincare ritual. Coming soon.' },
+      ingredients: { icon: '🌿', title: 'Our Ingredients',   sub: 'A deep dive into every ingredient we use and why. Full page coming soon.' },
+      about:       { icon: '🌸', title: 'Our Story',          sub: 'Learn how AURA was born from a commitment to clean, effective skincare. Coming soon.' },
+      bag:         { icon: '🛒', title: 'Your Bag',           sub: 'Your bag is empty. Browse the collection and add your favorites.' },
+      wishlist:    { icon: '♡',  title: 'Saved to Wishlist', sub: 'This product has been saved to your wishlist.' },
+    };
+
+    function showModal(type, name, sub, price) {
+      const m = document.getElementById('modal');
+      if (type === 'product') {
+        document.getElementById('modal-icon').textContent = '🧴';
+        document.getElementById('modal-title').textContent = name;
+        document.getElementById('modal-sub').textContent = sub + ' · ' + price + '\n\nFull product page coming soon.';
+      } else if (type === 'added') {
+        document.getElementById('modal-icon').textContent = '✓';
+        document.getElementById('modal-title').textContent = 'Added to Bag';
+        document.getElementById('modal-sub').textContent = name + ' has been added to your bag. Checkout coming soon.';
+      } else {
+        const d = modals[type];
+        document.getElementById('modal-icon').textContent = d.icon;
+        document.getElementById('modal-title').textContent = d.title;
+        document.getElementById('modal-sub').textContent = d.sub;
+      }
+      m.classList.add('active');
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'modal') document.getElementById('modal').classList.remove('active');
+    }
+  </script>
+</body>
+</html>
